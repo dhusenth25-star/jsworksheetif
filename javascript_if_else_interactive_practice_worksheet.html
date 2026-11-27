@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript If Else - Interactive Practice Worksheet</title>
+    <!-- Tailwind CSS for modern responsive utility layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Theme & Educational Dashboard Styling */
+        :root {
+            --primary-blue: #2563eb;
+            --primary-purple: #7c3aed;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f5f3ff 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        code, pre, textarea.code-editor {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Glassmorphism Header & Cards */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px -2px rgba(30, 41, 59, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.08);
+        }
+
+        .question-card.answered-correct {
+            border-left: 5px solid #10b981;
+        }
+
+        .question-card.answered-wrong {
+            border-left: 5px solid #ef4444;
+        }
+
+        /* Custom Radio Option Cards */
+        .option-btn {
+            transition: all 0.18s ease;
+            border: 2px solid #e2e8f0;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #93c5fd;
+            background-color: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .option-btn.selected {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .option-btn.correct-choice {
+            border-color: #10b981 !important;
+            background-color: #ecfdf5 !important;
+            color: #065f46;
+        }
+
+        .option-btn.wrong-choice {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+            color: #991b1b;
+        }
+
+        /* Code Editor Styling */
+        .code-editor {
+            background-color: #0f172a;
+            color: #f8fafc;
+            border: 2px solid #334155;
+            line-height: 1.6;
+            tab-size: 4;
+            resize: vertical;
+        }
+
+        .code-editor:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+        }
+
+        /* Snippet Block */
+        .code-snippet {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1rem 1.25rem;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            border: 1px solid #334155;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print Friendly Styles */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .question-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+                margin-bottom: 1.5rem;
+            }
+            .code-snippet, .code-editor {
+                background: #f8fafc !important;
+                color: #0f172a !important;
+                border: 1px solid #94a3b8 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-200 selection:text-purple-900">
+
+    <!-- Top Sticky Dashboard Header -->
+    <header class="glass-header sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- Brand & Title -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md">
+                            JS
+                        </div>
+                        <div>
+                            <h1 class="text-lg sm:text-xl font-extrabold bg-gradient-to-r from-blue-700 via-purple-700 to-indigo-700 bg-clip-text text-transparent">
+                                JavaScript If Else
+                            </h1>
+                            <p class="text-xs font-medium text-slate-500">Interactive Practice Worksheet • 40 Marks</p>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Print / Reset Quick Actions -->
+                    <div class="flex lg:hidden items-center gap-2">
+                        <button onclick="window.print()" title="Print Worksheet" class="p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Stats & Timer Controls -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <!-- Score Badge -->
+                    <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span class="text-xs font-semibold text-emerald-800">Score:</span>
+                        <span id="header-score" class="text-sm font-extrabold text-emerald-700">0 / 40</span>
+                    </div>
+
+                    <!-- Completed Badge -->
+                    <div class="flex items-center gap-2 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl">
+                        <span class="text-xs font-semibold text-blue-800">Completed:</span>
+                        <span id="header-completed" class="text-sm font-extrabold text-blue-700">0 / 40</span>
+                    </div>
+
+                    <!-- Percentage Badge -->
+                    <div class="flex items-center gap-2 bg-purple-50 border border-purple-200 px-3 py-1.5 rounded-xl">
+                        <span class="text-xs font-semibold text-purple-800">Accuracy:</span>
+                        <span id="header-percentage" class="text-sm font-extrabold text-purple-700">0%</span>
+                    </div>
+
+                    <!-- Interactive Timer -->
+                    <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
+                        <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span id="timer-display" class="text-sm font-mono font-bold text-amber-800">00:00</span>
+                        <button id="timer-toggle-btn" onclick="toggleTimer()" class="ml-1 px-2 py-0.5 text-xs font-bold rounded-md bg-amber-500 text-white hover:bg-amber-600 transition">
+                            Start
+                        </button>
+                    </div>
+
+                    <!-- Desktop Utility Buttons -->
+                    <div class="hidden lg:flex items-center gap-2 ml-1">
+                        <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                            Print
+                        </button>
+                        <button onclick="openResetModal()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overall Progress Bar -->
+            <div class="mt-3 w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div id="overall-progress-bar" class="bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Print-Only Student Header -->
+    <div class="hidden print-only max-w-4xl mx-auto p-6 border-b-2 border-slate-800 mb-6">
+        <h1 class="text-2xl font-bold">JavaScript If Else - Practice Worksheet</h1>
+        <div class="flex justify-between mt-4 text-sm">
+            <span>Student Name: ___________________________</span>
+            <span>Date: _______________</span>
+            <span>Score: _____ / 40</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- 4-Page Navigation Tabs -->
+        <nav aria-label="Worksheet Pages" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6 no-print">
+            <button onclick="switchPage(1)" id="nav-page-1" class="page-tab text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between bg-white border-blue-600 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Page 1 • Q1–Q10</span>
+                    <h2 class="font-bold text-slate-800 text-sm sm:text-base mt-0.5">Basic If Else</h2>
+                </div>
+                <span id="tab-badge-1" class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">0/10</span>
+            </button>
+
+            <button onclick="switchPage(2)" id="nav-page-2" class="page-tab text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between bg-white border-slate-200 hover:border-purple-300">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Page 2 • Q11–Q20</span>
+                    <h2 class="font-bold text-slate-800 text-sm sm:text-base mt-0.5">Else If Conditions</h2>
+                </div>
+                <span id="tab-badge-2" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">0/10</span>
+            </button>
+
+            <button onclick="switchPage(3)" id="nav-page-3" class="page-tab text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between bg-white border-slate-200 hover:border-emerald-300">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Page 3 • Q21–Q30</span>
+                    <h2 class="font-bold text-slate-800 text-sm sm:text-base mt-0.5">Practical Coding</h2>
+                </div>
+                <span id="tab-badge-3" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">0/10</span>
+            </button>
+
+            <button onclick="switchPage(4)" id="nav-page-4" class="page-tab text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between bg-white border-slate-200 hover:border-amber-300">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Page 4 • Q31–Q40</span>
+                    <h2 class="font-bold text-slate-800 text-sm sm:text-base mt-0.5">Output & Challenge</h2>
+                </div>
+                <span id="tab-badge-4" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">0/10</span>
+            </button>
+        </nav>
+
+        <!-- Content Grid: Sidebar Tracker + Questions Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left/Top Question Progress Tracker -->
+            <aside class="lg:col-span-3 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm lg:sticky lg:top-28 no-print">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-slate-800 text-sm">Question Tracker</h3>
+                    <span id="tracker-page-label" class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">Page 1</span>
+                </div>
+                <p class="text-xs text-slate-500 mb-4">Click any number to jump directly to that question.</p>
+                
+                <!-- 10-Button Grid for Current Page -->
+                <div id="question-tracker-grid" class="grid grid-cols-5 gap-2 mb-5">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Legend -->
+                <div class="border-t border-slate-100 pt-3 space-y-2 text-xs text-slate-600">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span>
+                        <span>Correct (+1 Mark)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span>
+                        <span>Incorrect (0 Marks)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-sm bg-slate-200 inline-block"></span>
+                        <span>Unanswered</span>
+                    </div>
+                </div>
+
+                <!-- View Results Trigger -->
+                <div class="mt-5 pt-4 border-t border-slate-100 space-y-2">
+                    <button onclick="showFinalResults(false)" id="view-results-btn" class="w-full py-2.5 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-md transition flex items-center justify-center gap-2">
+                        <span>View Final Results</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </button>
+                    <button onclick="openResetModal()" class="lg:hidden w-full py-2 px-4 rounded-xl font-semibold text-xs text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition">
+                        Reset All Progress
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Worksheet Area -->
+            <section class="lg:col-span-9">
+                <!-- Page Banner Header -->
+                <div id="page-banner" class="rounded-2xl p-6 mb-6 text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 shadow-md">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span id="page-subtitle" class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">
+                                Section 1 of 4 • Fundamentals
+                            </span>
+                            <h2 id="page-title" class="text-2xl sm:text-3xl font-extrabold">Page 1: Basic If Else</h2>
+                            <p id="page-description" class="text-blue-100 text-sm mt-1">
+                                Master conditional syntax, comparison operators, and simple true/false decision making.
+                            </p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-xl p-3.5 text-center shrink-0 border border-white/20">
+                            <div class="text-xs uppercase font-semibold text-blue-100">Page Score</div>
+                            <div id="page-score-display" class="text-2xl font-extrabold mt-0.5">0 / 10</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Mode Notification Banner (Hidden by default) -->
+                <div id="review-mode-banner" class="hidden mb-6 bg-purple-50 border-2 border-purple-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold">✓</span>
+                        <div>
+                            <h4 class="font-bold text-purple-900 text-sm">Answer Review Mode Active</h4>
+                            <p class="text-xs text-purple-700">All explanations and solutions are unlocked across every page.</p>
+                        </div>
+                    </div>
+                    <button onclick="showFinalResults(false)" class="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 transition">
+                        Back to Scoreboard
+                    </button>
+                </div>
+
+                <!-- Questions Container -->
+                <div id="questions-container" class="space-y-6">
+                    <!-- 10 Questions for the active page are rendered here -->
+                </div>
+
+                <!-- Bottom Pagination Controls -->
+                <div class="mt-8 bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4 no-print">
+                    <button id="prev-page-btn" onclick="changePage(-1)" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <span>Previous Page</span>
+                    </button>
+
+                    <span id="bottom-page-indicator" class="text-sm font-bold text-slate-600">
+                        Page 1 of 4
+                    </span>
+
+                    <button id="next-page-btn" onclick="changePage(1)" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition flex items-center gap-2">
+                        <span>Next Page</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- FINAL RESULTS VIEW (Hidden until completed or requested) -->
+        <section id="final-results-section" class="hidden max-w-4xl mx-auto my-6">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+                <!-- Top Celebration Gradient -->
+                <div class="bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-500 p-8 text-center text-white">
+                    <span class="inline-block px-4 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-widest mb-3">
+                        Worksheet Report Card
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold">JavaScript If-Else Performance</h2>
+                    <p id="results-subtitle" class="text-blue-100 mt-2 text-sm sm:text-base">
+                        Here is your complete breakdown across all 40 questions.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-10">
+                    <!-- Main Grade & Score Hero -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-slate-50 rounded-2xl p-6 text-center border border-slate-200">
+                            <span class="text-xs font-bold uppercase text-slate-500">Total Score</span>
+                            <div id="final-score-text" class="text-4xl font-extrabold text-blue-600 mt-2">0 / 40</div>
+                            <span class="text-xs text-slate-500 mt-1 block">1 Mark per Question</span>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-6 text-center border border-slate-200">
+                            <span class="text-xs font-bold uppercase text-slate-500">Percentage</span>
+                            <div id="final-percentage-text" class="text-4xl font-extrabold text-purple-600 mt-2">0%</div>
+                            <span id="final-time-text" class="text-xs text-slate-500 mt-1 block">Time: 00:00</span>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 text-center border border-emerald-200">
+                            <span class="text-xs font-bold uppercase text-emerald-700">Performance Grade</span>
+                            <div id="final-grade-badge" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-2">Keep Practicing</div>
+                            <span class="text-xs text-emerald-600 mt-1 block">Official Evaluation</span>
+                        </div>
+                    </div>
+
+                    <!-- Correct vs Wrong Breakdown -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                            <div class="text-xs font-semibold text-emerald-700">Correct Answers</div>
+                            <div id="final-correct-count" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center">
+                            <div class="text-xs font-semibold text-rose-700">Wrong Answers</div>
+                            <div id="final-wrong-count" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+                            <div class="text-xs font-semibold text-amber-700">Unanswered</div>
+                            <div id="final-unanswered-count" class="text-2xl font-extrabold text-amber-700 mt-1">40</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+                            <div class="text-xs font-semibold text-blue-700">Total Marks</div>
+                            <div class="text-2xl font-extrabold text-blue-700 mt-1">40</div>
+                        </div>
+                    </div>
+
+                    <!-- Personalized Feedback Card -->
+                    <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-6 mb-8">
+                        <h3 class="font-bold text-indigo-950 text-base flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">★</span>
+                            Instructor Feedback & Next Steps
+                        </h3>
+                        <p id="final-feedback-text" class="text-slate-700 text-sm sm:text-base mt-2 leading-relaxed">
+                            Complete the questions to receive personalized feedback on your JavaScript conditional logic skills.
+                        </p>
+                    </div>
+
+                    <!-- Section-by-Section Summary -->
+                    <div class="mb-8">
+                        <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3">Page-by-Page Breakdown</h4>
+                        <div id="page-breakdown-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Filled via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 border-t border-slate-100">
+                        <button onclick="startReviewMode()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-md transition">
+                            Review All 40 Answers
+                        </button>
+                        <button onclick="returnToWorksheet()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-sm text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                            Continue Practicing
+                        </button>
+                        <button onclick="openResetModal()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-sm text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition">
+                            Restart Worksheet
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Confirmation Modal for Resetting Progress (Never uses browser confirm/alert) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">Reset Worksheet Progress?</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Are you sure you want to clear all your submitted answers, reset your score to 0/40, and restart the timer? This action cannot be undone.
+            </p>
+            <div class="mt-6 flex items-center justify-end gap-3">
+                <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                    Cancel
+                </button>
+                <button onclick="confirmResetWorksheet()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition">
+                    Yes, Reset Everything
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Banner -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div id="toast-box" class="px-5 py-3.5 rounded-2xl shadow-lg border font-semibold text-sm flex items-center gap-3 bg-slate-900 text-white border-slate-700">
+            <span id="toast-icon">ℹ️</span>
+            <span id="toast-message">Notification message</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * JAVASCRIPT IF ELSE - INTERACTIVE PRACTICE WORKSHEET ENGINE
+         * ============================================================================
+         * Complete 40-question dataset across 4 structured modules:
+         * - Page 1 (Q1 - Q10): Basic If Else
+         * - Page 2 (Q11 - Q20): Else If Conditions
+         * - Page 3 (Q21 - Q30): Practical Coding (Live Function Evaluation)
+         * - Page 4 (Q31 - Q40): Output Prediction & Final Coding Challenge
+         */
+
+        const PAGE_METADATA = {
+            1: {
+                subtitle: "Section 1 of 4 • Core Foundations",
+                title: "Page 1: Basic If Else",
+                description: "Master basic if statements, if-else branching, comparison operators, and simple conditions.",
+                gradient: "from-blue-600 via-indigo-600 to-purple-600"
+            },
+            2: {
+                subtitle: "Section 2 of 4 • Multi-Branch & Logical Logic",
+                title: "Page 2: Else If Conditions",
+                description: "Practice chaining else-if blocks, nested conditions, and logical AND (&&) / OR (||) operators.",
+                gradient: "from-purple-600 via-fuchsia-600 to-indigo-600"
+            },
+            3: {
+                subtitle: "Section 3 of 4 • Real-World Problem Solving",
+                title: "Page 3: Practical Coding",
+                description: "Write real JavaScript if-else code inside the functions below. Our live test runner checks your logic automatically!",
+                gradient: "from-emerald-600 via-teal-600 to-cyan-600"
+            },
+            4: {
+                subtitle: "Section 4 of 4 • Code Tracing & Mastery",
+                title: "Page 4: Output Prediction & Challenge",
+                description: "Trace JavaScript snippets to predict exact console outputs, then conquer the final coding challenge.",
+                gradient: "from-orange-500 via-amber-600 to-purple-600"
+            }
+        };
+
+        const QUESTIONS = [
+            // =========================================================================
+            // PAGE 1: BASIC IF ELSE (Questions 1 - 10)
+            // =========================================================================
+            {
+                id: 1,
+                page: 1,
+                topic: "if statement",
+                difficulty: "Easy",
+                type: "mcq",
+                prompt: "Which keyword is used in JavaScript to execute a block of code ONLY when a specified condition evaluates to true?",
+                options: [
+                    "when (condition) { }",
+                    "if (condition) { }",
+                    "check (condition) { }",
+                    "switch (condition) { }"
+                ],
+                correctIndex: 1,
+                solutionCode: "if (score > 50) {\n  console.log('Great job!');\n}",
+                explanation: "In JavaScript, the `if` keyword starts a conditional statement. Step 1: JavaScript evaluates the expression inside the parentheses `(condition)`. Step 2: If it is `true`, the code inside `{ }` runs. If `false`, JavaScript skips it."
+            },
+            {
+                id: 2,
+                page: 1,
+                topic: "if else statement",
+                difficulty: "Easy",
+                type: "mcq",
+                prompt: "What is the purpose of the `else` block in an `if...else` statement?",
+                options: [
+                    "It runs before the if condition is checked.",
+                    "It repeats the if block multiple times.",
+                    "It runs when the if condition evaluates to false.",
+                    "It stops the entire JavaScript program."
+                ],
+                correctIndex: 2,
+                solutionCode: "if (isRaining) {\n  console.log('Take an umbrella');\n} else {\n  console.log('Wear sunglasses');\n}",
+                explanation: "Step 1: JavaScript tests the `if` condition. Step 2: When that condition is `false`, JavaScript automatically executes the fallback code inside the `else` block."
+            },
+            {
+                id: 3,
+                page: 1,
+                topic: "Comparison operators",
+                difficulty: "Easy",
+                type: "mcq",
+                prompt: "Which JavaScript operator checks if two values are NOT equal in both value and type?",
+                options: [
+                    "==",
+                    "=",
+                    "!==",
+                    "<>"
+                ],
+                correctIndex: 2,
+                solutionCode: "if (password !== '1234') {\n  console.log('Access Denied');\n}",
+                explanation: "Step 1: `=` is assignment, and `==` checks loose equality. Step 2: `!==` is the strict inequality operator, returning `true` if the two values are not equal or have different data types."
+            },
+            {
+                id: 4,
+                page: 1,
+                topic: "Greater than and less than",
+                difficulty: "Easy",
+                type: "mcq",
+                prompt: "Which condition accurately checks if a variable `temperature` is strictly less than 0?",
+                options: [
+                    "if (temperature <= 0)",
+                    "if (temperature < 0)",
+                    "if (temperature > 0)",
+                    "if (temperature == 0)"
+                ],
+                correctIndex: 1,
+                solutionCode: "if (temperature < 0) {\n  console.log('Below freezing!');\n}",
+                explanation: "Step 1: `<` means strictly less than (e.g., -1, -5). Step 2: `<=` includes 0, whereas `< 0` is only `true` for numbers smaller than 0."
+            },
+            {
+                id: 5,
+                page: 1,
+                topic: "Equal to operator",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "What is the difference between `=` and `===` in JavaScript?",
+                options: [
+                    "`=` compares two values; `===` assigns a value.",
+                    "`=` assigns a value to a variable; `===` checks strict equality (value and type).",
+                    "Both operators do the exact same thing.",
+                    "`===` only works with numbers, not strings."
+                ],
+                correctIndex: 1,
+                solutionCode: "let x = 10; // Assigns 10\nif (x === 10) { // Strictly compares x to 10\n  console.log('Equal!');\n}",
+                explanation: "Step 1: Single `=` stores a value inside a variable. Step 2: Triple `===` checks whether both sides have the exact same value AND the exact same data type (for example, `5 === '5'` is `false`)."
+            },
+            {
+                id: 6,
+                page: 1,
+                topic: "Odd or even",
+                difficulty: "Easy",
+                type: "mcq",
+                prompt: "How do you check if a number `num` is EVEN using an `if` condition?",
+                options: [
+                    "if (num / 2 === 0)",
+                    "if (num % 2 === 1)",
+                    "if (num % 2 === 0)",
+                    "if (num * 2 === 0)"
+                ],
+                correctIndex: 2,
+                solutionCode: "if (num % 2 === 0) {\n  console.log('Even number');\n} else {\n  console.log('Odd number');\n}",
+                explanation: "Step 1: The modulo operator `%` gives the remainder after division. Step 2: Any even number divided by 2 leaves a remainder of `0`, so `num % 2 === 0` is `true` for even numbers."
+            },
+            {
+                id: 7,
+                page: 1,
+                topic: "Positive or negative",
+                difficulty: "Easy",
+                type: "mcq",
+                prompt: "Complete the condition to check if `balance` is a positive number (greater than zero):",
+                codeSnippet: "let balance = 150;\nif (__________) {\n  console.log('Positive balance');\n}",
+                options: [
+                    "balance > 0",
+                    "balance < 0",
+                    "balance = 0",
+                    "balance !== 150"
+                ],
+                correctIndex: 0,
+                solutionCode: "if (balance > 0) {\n  console.log('Positive balance');\n}",
+                explanation: "Step 1: Positive numbers are strictly larger than zero. Step 2: Since `balance` is 150, `150 > 0` evaluates to `true` and prints `'Positive balance'`."
+            },
+            {
+                id: 8,
+                page: 1,
+                topic: "Age checking",
+                difficulty: "Easy",
+                type: "mcq",
+                prompt: "A cinema ticket rule says: 'Customers aged 18 or older can watch the movie.' Which condition represents this rule?",
+                options: [
+                    "if (age > 18)",
+                    "if (age >= 18)",
+                    "if (age <= 18)",
+                    "if (age === 18)"
+                ],
+                correctIndex: 1,
+                solutionCode: "if (age >= 18) {\n  console.log('Ticket approved');\n}",
+                explanation: "Step 1: '18 or older' means 18 is allowed as well as 19, 20, etc. Step 2: The greater-than-or-equal-to operator `>=` includes 18."
+            },
+            {
+                id: 9,
+                page: 1,
+                topic: "Pass or fail",
+                difficulty: "Easy",
+                type: "mcq",
+                prompt: "If passing marks are 40 and above, what will this code output when `marks = 38`?",
+                codeSnippet: "let marks = 38;\nif (marks >= 40) {\n  console.log('Pass');\n} else {\n  console.log('Fail');\n}",
+                options: [
+                    "Pass",
+                    "Fail",
+                    "38",
+                    "Nothing is printed"
+                ],
+                correctIndex: 1,
+                solutionCode: "// marks is 38\n// 38 >= 40 is false\n// Output: 'Fail'",
+                explanation: "Step 1: Check `marks >= 40` -> `38 >= 40`, which is `false`. Step 2: Skip the `if` block and run the `else` block, printing `'Fail'`."
+            },
+            {
+                id: 10,
+                page: 1,
+                topic: "Basic condition prediction",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "What will be logged to the console by the following code?",
+                codeSnippet: "let battery = 15;\nif (battery <= 20) {\n  console.log('Low Battery');\n}\nconsole.log('Phone Ready');",
+                options: [
+                    "Low Battery",
+                    "Phone Ready",
+                    "Low Battery followed by Phone Ready",
+                    "Nothing"
+                ],
+                correctIndex: 2,
+                solutionCode: "// 15 <= 20 is true -> logs 'Low Battery'\n// Next line is outside the if block -> logs 'Phone Ready'",
+                explanation: "Step 1: `15 <= 20` is `true`, so `'Low Battery'` is printed. Step 2: The line `console.log('Phone Ready')` is outside the curly braces `{}`, so it always runs afterward."
+            },
+
+            // =========================================================================
+            // PAGE 2: ELSE IF CONDITIONS (Questions 11 - 20)
+            // =========================================================================
+            {
+                id: 11,
+                page: 2,
+                topic: "if else if",
+                difficulty: "Easy",
+                type: "mcq",
+                prompt: "When should you use an `else if` statement in JavaScript?",
+                options: [
+                    "When you only have one single condition to check.",
+                    "When you need to test multiple conditions in sequence until one is true.",
+                    "When you want to loop over an array.",
+                    "When you want to declare a constant variable."
+                ],
+                correctIndex: 1,
+                solutionCode: "if (score >= 90) {\n  grade = 'A';\n} else if (score >= 80) {\n  grade = 'B';\n} else {\n  grade = 'C';\n}",
+                explanation: "Step 1: JavaScript checks the first `if`. Step 2: If it is `false`, it moves to `else if` to test a second condition, allowing multi-way decision trees."
+            },
+            {
+                id: 12,
+                page: 2,
+                topic: "Multiple conditions",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "In an `if / else if / else` chain, what happens if BOTH the first `if` condition AND the second `else if` condition are true?",
+                options: [
+                    "Both code blocks execute.",
+                    "Only the FIRST true block executes, and the rest are skipped.",
+                    "Only the LAST true block executes.",
+                    "JavaScript throws a SyntaxError."
+                ],
+                correctIndex: 1,
+                solutionCode: "let x = 20;\nif (x > 10) {\n  console.log('First'); // Runs this!\n} else if (x > 5) {\n  console.log('Second'); // Skipped!\n}",
+                explanation: "Step 1: JavaScript evaluates conditions from top to bottom. Step 2: As soon as it finds the very first `true` condition, it executes that block and exits the entire `if...else if` chain."
+            },
+            {
+                id: 13,
+                page: 2,
+                topic: "Marks grading",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "What grade will be printed when `marks = 78`?",
+                codeSnippet: "let marks = 78;\nif (marks >= 90) {\n  console.log('A');\n} else if (marks >= 75) {\n  console.log('B');\n} else if (marks >= 50) {\n  console.log('C');\n} else {\n  console.log('F');\n}",
+                options: [
+                    "A",
+                    "B",
+                    "C",
+                    "F"
+                ],
+                correctIndex: 1,
+                solutionCode: "// 78 >= 90 is false\n// 78 >= 75 is true -> prints 'B'",
+                explanation: "Step 1: `78 >= 90` is `false`. Step 2: Next, `78 >= 75` is `true`, so JavaScript prints `'B'` and ignores the remaining conditions."
+            },
+            {
+                id: 14,
+                page: 2,
+                topic: "Student results",
+                difficulty: "Easy",
+                type: "mcq",
+                prompt: "A student passes with 'Distinction' if score >= 85, 'Pass' if score >= 40, otherwise 'Fail'. Which condition goes in the blank?",
+                codeSnippet: "if (score >= 85) {\n  result = 'Distinction';\n} ________ (score >= 40) {\n  result = 'Pass';\n} else {\n  result = 'Fail';\n}",
+                options: [
+                    "elseif",
+                    "else if",
+                    "if else",
+                    "elif"
+                ],
+                correctIndex: 1,
+                solutionCode: "else if (score >= 40) {\n  result = 'Pass';\n}",
+                explanation: "Step 1: Unlike Python (`elif`) or PHP (`elseif`), JavaScript requires two separate words with a space: `else if`."
+            },
+            {
+                id: 15,
+                page: 2,
+                topic: "Age categories",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "Which category does `age = 15` fall into?",
+                codeSnippet: "let age = 15;\nif (age < 13) {\n  console.log('Child');\n} else if (age <= 19) {\n  console.log('Teenager');\n} else {\n  console.log('Adult');\n}",
+                options: [
+                    "Child",
+                    "Teenager",
+                    "Adult",
+                    "Undefined"
+                ],
+                correctIndex: 1,
+                solutionCode: "// 15 < 13 is false\n// 15 <= 19 is true -> 'Teenager'",
+                explanation: "Step 1: `15 < 13` is `false`. Step 2: `15 <= 19` is `true`, so `'Teenager'` is printed."
+            },
+            {
+                id: 16,
+                page: 2,
+                topic: "Number comparison",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "What will this code output when `a = 12` and `b = 12`?",
+                codeSnippet: "let a = 12, b = 12;\nif (a > b) {\n  console.log('A is bigger');\n} else if (b > a) {\n  console.log('B is bigger');\n} else {\n  console.log('Both are equal');\n}",
+                options: [
+                    "A is bigger",
+                    "B is bigger",
+                    "Both are equal",
+                    "Error"
+                ],
+                correctIndex: 2,
+                solutionCode: "// 12 > 12 is false\n// 12 > 12 is false\n// else runs -> 'Both are equal'",
+                explanation: "Step 1: `12 > 12` is `false`. Step 2: `12 > 12` in `else if` is also `false`. Step 3: Therefore, the final `else` block runs and prints `'Both are equal'`."
+            },
+            {
+                id: 17,
+                page: 2,
+                topic: "Temperature checking",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "What message is displayed if `temp = 32`?",
+                codeSnippet: "let temp = 32;\nif (temp > 35) {\n  console.log('Extreme Heat');\n} else if (temp >= 25) {\n  console.log('Warm Weather');\n} else {\n  console.log('Cool Weather');\n}",
+                options: [
+                    "Extreme Heat",
+                    "Warm Weather",
+                    "Cool Weather",
+                    "No output"
+                ],
+                correctIndex: 1,
+                solutionCode: "// 32 > 35 is false\n// 32 >= 25 is true -> 'Warm Weather'",
+                explanation: "Step 1: `32 > 35` is `false`. Step 2: `32 >= 25` is `true`, so `'Warm Weather'` is logged."
+            },
+            {
+                id: 18,
+                page: 2,
+                topic: "Nested if",
+                difficulty: "Hard",
+                type: "mcq",
+                prompt: "What is the output of this nested `if` statement?",
+                codeSnippet: "let hasTicket = true;\nlet age = 16;\nif (hasTicket) {\n  if (age >= 18) {\n    console.log('VIP Entry');\n  } else {\n    console.log('Standard Entry');\n  }\n} else {\n  console.log('Buy a Ticket');\n}",
+                options: [
+                    "VIP Entry",
+                    "Standard Entry",
+                    "Buy a Ticket",
+                    "VIP Entry and Standard Entry"
+                ],
+                correctIndex: 1,
+                solutionCode: "// Outer if (hasTicket) is true\n// Inner if (16 >= 18) is false -> inner else runs: 'Standard Entry'",
+                explanation: "Step 1: Outer condition `hasTicket` is `true`, so we enter the outer block. Step 2: Inside, `16 >= 18` is `false`, so the inner `else` block executes and logs `'Standard Entry'`."
+            },
+            {
+                id: 19,
+                page: 2,
+                topic: "Logical AND operator",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "When does `(conditionA && conditionB)` evaluate to `true`?",
+                options: [
+                    "When at least one condition is true.",
+                    "When BOTH conditionA and conditionB are true.",
+                    "When both conditions are false.",
+                    "Only when conditionA is false."
+                ],
+                correctIndex: 1,
+                solutionCode: "if (isLoggedIn && isAdmin) {\n  console.log('Welcome to Admin Dashboard');\n}",
+                explanation: "Step 1: `&&` is the Logical AND operator. Step 2: It requires BOTH the left side and the right side to be `true` in order to return `true`."
+            },
+            {
+                id: 20,
+                page: 2,
+                topic: "Logical OR operator",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "What will this code print using the Logical OR (`||`) operator?",
+                codeSnippet: "let isWeekend = false;\nlet isHoliday = true;\nif (isWeekend || isHoliday) {\n  console.log('No School Today!');\n} else {\n  console.log('Time to Study');\n}",
+                options: [
+                    "No School Today!",
+                    "Time to Study",
+                    "false",
+                    "true"
+                ],
+                correctIndex: 0,
+                solutionCode: "// false || true evaluates to true\n// Output: 'No School Today!'",
+                explanation: "Step 1: `||` is the Logical OR operator, which returns `true` if AT LEAST ONE side is `true`. Step 2: Since `isHoliday` is `true`, the condition passes and logs `'No School Today!'`."
+            },
+
+            // =========================================================================
+            // PAGE 3: PRACTICAL CODING (Questions 21 - 30)
+            // =========================================================================
+            {
+                id: 21,
+                page: 3,
+                topic: "Student Pass or Fail",
+                difficulty: "Easy",
+                type: "code",
+                prompt: "Complete the function `checkPassFail(marks)` so it returns `'Pass'` if `marks` is 40 or more, and `'Fail'` otherwise.",
+                starterCode: "function checkPassFail(marks) {\n  // Write your if-else code here\n  \n}",
+                testCases: [
+                    { args: [75], expected: "Pass" },
+                    { args: [40], expected: "Pass" },
+                    { args: [39], expected: "Fail" },
+                    { args: [0], expected: "Fail" }
+                ],
+                solutionCode: "function checkPassFail(marks) {\n  if (marks >= 40) {\n    return 'Pass';\n  } else {\n    return 'Fail';\n  }\n}",
+                explanation: "Step 1: Check `if (marks >= 40)`. Step 2: If true, `return 'Pass'`. Step 3: Otherwise, `return 'Fail'`."
+            },
+            {
+                id: 22,
+                page: 3,
+                topic: "Even or Odd Number",
+                difficulty: "Easy",
+                type: "code",
+                prompt: "Complete the function `checkEvenOdd(num)` to return `'Even'` if `num` is divisible by 2, and `'Odd'` otherwise.",
+                starterCode: "function checkEvenOdd(num) {\n  // Use % 2 === 0 to check even numbers\n  \n}",
+                testCases: [
+                    { args: [10], expected: "Even" },
+                    { args: [7], expected: "Odd" },
+                    { args: [0], expected: "Even" },
+                    { args: [15], expected: "Odd" }
+                ],
+                solutionCode: "function checkEvenOdd(num) {\n  if (num % 2 === 0) {\n    return 'Even';\n  } else {\n    return 'Odd';\n  }\n}",
+                explanation: "Step 1: Use `num % 2 === 0` to check if there is no remainder when dividing by 2. Step 2: Return `'Even'` if true, else return `'Odd'`."
+            },
+            {
+                id: 23,
+                page: 3,
+                topic: "Voting Eligibility",
+                difficulty: "Easy",
+                type: "code",
+                prompt: "Complete `canVote(age)` to return `'Eligible'` if `age` is 18 or older, and `'Not Eligible'` if under 18.",
+                starterCode: "function canVote(age) {\n  // Check if age >= 18\n  \n}",
+                testCases: [
+                    { args: [18], expected: "Eligible" },
+                    { args: [25], expected: "Eligible" },
+                    { args: [17], expected: "Not Eligible" },
+                    { args: [12], expected: "Not Eligible" }
+                ],
+                solutionCode: "function canVote(age) {\n  if (age >= 18) {\n    return 'Eligible';\n  } else {\n    return 'Not Eligible';\n  }\n}",
+                explanation: "Step 1: Test `age >= 18` so 18-year-olds are included. Step 2: Return `'Eligible'` when true and `'Not Eligible'` when false."
+            },
+            {
+                id: 24,
+                page: 3,
+                topic: "Positive, Negative, or Zero",
+                difficulty: "Medium",
+                type: "code",
+                prompt: "Complete `checkNumber(n)` to return `'Positive'` if `n > 0`, `'Negative'` if `n < 0`, or `'Zero'` if `n === 0`.",
+                starterCode: "function checkNumber(n) {\n  // Use if, else if, and else\n  \n}",
+                testCases: [
+                    { args: [14], expected: "Positive" },
+                    { args: [-5], expected: "Negative" },
+                    { args: [0], expected: "Zero" }
+                ],
+                solutionCode: "function checkNumber(n) {\n  if (n > 0) {\n    return 'Positive';\n  } else if (n < 0) {\n    return 'Negative';\n  } else {\n    return 'Zero';\n  }\n}",
+                explanation: "Step 1: Check `n > 0` for positive numbers. Step 2: Use `else if (n < 0)` for negative numbers. Step 3: Use `else` to return `'Zero'`."
+            },
+            {
+                id: 25,
+                page: 3,
+                topic: "Largest of Two Numbers",
+                difficulty: "Easy",
+                type: "code",
+                prompt: "Complete `findLargest(a, b)` to return whichever number is larger (`a` or `b`). If they are equal, return either one.",
+                starterCode: "function findLargest(a, b) {\n  // Compare a and b\n  \n}",
+                testCases: [
+                    { args: [10, 25], expected: 25 },
+                    { args: [50, 12], expected: 50 },
+                    { args: [8, 8], expected: 8 }
+                ],
+                solutionCode: "function findLargest(a, b) {\n  if (a > b) {\n    return a;\n  } else {\n    return b;\n  }\n}",
+                explanation: "Step 1: Compare `if (a > b)` and return `a`. Step 2: Otherwise return `b` (which handles both `b > a` and `a === b`)."
+            },
+            {
+                id: 26,
+                page: 3,
+                topic: "Calculate Grade from Marks",
+                difficulty: "Medium",
+                type: "code",
+                prompt: "Complete `calculateGrade(marks)`: return `'A'` for 90+, `'B'` for 75–89, `'C'` for 50–74, and `'F'` for below 50.",
+                starterCode: "function calculateGrade(marks) {\n  // Return 'A', 'B', 'C', or 'F'\n  \n}",
+                testCases: [
+                    { args: [95], expected: "A" },
+                    { args: [90], expected: "A" },
+                    { args: [80], expected: "B" },
+                    { args: [60], expected: "C" },
+                    { args: [45], expected: "F" }
+                ],
+                solutionCode: "function calculateGrade(marks) {\n  if (marks >= 90) {\n    return 'A';\n  } else if (marks >= 75) {\n    return 'B';\n  } else if (marks >= 50) {\n    return 'C';\n  } else {\n    return 'F';\n  }\n}",
+                explanation: "Step 1: Start from the highest threshold (`marks >= 90`). Step 2: Chain `else if (marks >= 75)` and `else if (marks >= 50)`. Step 3: End with `else { return 'F'; }`."
+            },
+            {
+                id: 27,
+                page: 3,
+                topic: "Login Authentication",
+                difficulty: "Medium",
+                type: "code",
+                prompt: "Complete `verifyLogin(username, password)`: return `'Login Successful'` ONLY if `username === 'admin'` AND `password === '1234'`. Otherwise return `'Invalid Credentials'`.",
+                starterCode: "function verifyLogin(username, password) {\n  // Use && to check both username and password\n  \n}",
+                testCases: [
+                    { args: ["admin", "1234"], expected: "Login Successful" },
+                    { args: ["admin", "0000"], expected: "Invalid Credentials" },
+                    { args: ["user", "1234"], expected: "Invalid Credentials" }
+                ],
+                solutionCode: "function verifyLogin(username, password) {\n  if (username === 'admin' && password === '1234') {\n    return 'Login Successful';\n  } else {\n    return 'Invalid Credentials';\n  }\n}",
+                explanation: "Step 1: Combine both checks with `&&` so both must match. Step 2: Return `'Login Successful'` when true, else `'Invalid Credentials'`."
+            },
+            {
+                id: 28,
+                page: 3,
+                topic: "Free Delivery Eligibility",
+                difficulty: "Medium",
+                type: "code",
+                prompt: "Customers get `'Free Delivery'` if `cartTotal >= 500` OR `isPrimeMember === true`. Otherwise return `'Delivery Fee: $50'`. Complete `checkDelivery(cartTotal, isPrimeMember)`.",
+                starterCode: "function checkDelivery(cartTotal, isPrimeMember) {\n  // Use || (Logical OR)\n  \n}",
+                testCases: [
+                    { args: [600, false], expected: "Free Delivery" },
+                    { args: [200, true], expected: "Free Delivery" },
+                    { args: [300, false], expected: "Delivery Fee: $50" }
+                ],
+                solutionCode: "function checkDelivery(cartTotal, isPrimeMember) {\n  if (cartTotal >= 500 || isPrimeMember === true) {\n    return 'Free Delivery';\n  } else {\n    return 'Delivery Fee: $50';\n  }\n}",
+                explanation: "Step 1: Use the OR operator `||` so meeting either rule unlocks free shipping. Step 2: Return `'Free Delivery'` if true, otherwise `'Delivery Fee: $50'`."
+            },
+            {
+                id: 29,
+                page: 3,
+                topic: "Purchase Discount Calculator",
+                difficulty: "Hard",
+                type: "code",
+                prompt: "Complete `getFinalPrice(amount)`: if `amount >= 1000`, apply a 20% discount (`amount * 0.8`). If `amount >= 500`, apply a 10% discount (`amount * 0.9`). Otherwise return `amount` unchanged.",
+                starterCode: "function getFinalPrice(amount) {\n  // Return the final numeric price after discount\n  \n}",
+                testCases: [
+                    { args: [1000], expected: 800 },
+                    { args: [600], expected: 540 },
+                    { args: [300], expected: 300 }
+                ],
+                solutionCode: "function getFinalPrice(amount) {\n  if (amount >= 1000) {\n    return amount * 0.8;\n  } else if (amount >= 500) {\n    return amount * 0.9;\n  } else {\n    return amount;\n  }\n}",
+                explanation: "Step 1: Check `amount >= 1000` first and return `amount * 0.8`. Step 2: Check `amount >= 500` next and return `amount * 0.9`. Step 3: Otherwise return `amount`."
+            },
+            {
+                id: 30,
+                page: 3,
+                topic: "Leap Year Checker",
+                difficulty: "Hard",
+                type: "code",
+                prompt: "Complete `isLeapYear(year)` to return `true` if `year` is a leap year, and `false` otherwise. (Rule: divisible by 4 AND not divisible by 100, OR divisible by 400).",
+                starterCode: "function isLeapYear(year) {\n  // Hint: (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)\n  \n}",
+                testCases: [
+                    { args: [2024], expected: true },
+                    { args: [2000], expected: true },
+                    { args: [1900], expected: false },
+                    { args: [2023], expected: false }
+                ],
+                solutionCode: "function isLeapYear(year) {\n  if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {\n    return true;\n  } else {\n    return false;\n  }\n}",
+                explanation: "Step 1: A year divisible by 4 is a leap year UNLESS it is a century year (`year % 100 === 0`). Step 2: Century years divisible by 400 (like 2000) ARE leap years."
+            },
+
+            // =========================================================================
+            // PAGE 4: OUTPUT PREDICTION AND CHALLENGE (Questions 31 - 40)
+            // =========================================================================
+            {
+                id: 31,
+                page: 4,
+                topic: "Simple if else output",
+                difficulty: "Easy",
+                type: "mcq",
+                prompt: "Predict the exact console output of this code snippet:",
+                codeSnippet: "let speed = 65;\nif (speed > 60) {\n  console.log('Over Speed Limit');\n} else {\n  console.log('Safe Driving');\n}",
+                options: [
+                    "Over Speed Limit",
+                    "Safe Driving",
+                    "65",
+                    "undefined"
+                ],
+                correctIndex: 0,
+                solutionCode: "// 65 > 60 is true\n// Output: 'Over Speed Limit'",
+                explanation: "Step 1: `speed` is 65. Step 2: `65 > 60` evaluates to `true`, so the `if` branch runs and outputs `'Over Speed Limit'`."
+            },
+            {
+                id: 32,
+                page: 4,
+                topic: "Multiple else if output",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "Predict the exact output of this code:",
+                codeSnippet: "let trafficLight = 'yellow';\nif (trafficLight === 'green') {\n  console.log('Go');\n} else if (trafficLight === 'yellow') {\n  console.log('Slow Down');\n} else if (trafficLight === 'red') {\n  console.log('Stop');\n} else {\n  console.log('Invalid Light');\n}",
+                options: [
+                    "Go",
+                    "Slow Down",
+                    "Stop",
+                    "Invalid Light"
+                ],
+                correctIndex: 1,
+                solutionCode: "// trafficLight === 'green' is false\n// trafficLight === 'yellow' is true -> 'Slow Down'",
+                explanation: "Step 1: `'yellow' === 'green'` is `false`. Step 2: `'yellow' === 'yellow'` is `true`, so `'Slow Down'` is printed."
+            },
+            {
+                id: 33,
+                page: 4,
+                topic: "Comparison operator output",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "Pay close attention to data types! What does this snippet print?",
+                codeSnippet: "let value = '10';\nif (value === 10) {\n  console.log('Strict Match');\n} else if (value == 10) {\n  console.log('Loose Match');\n} else {\n  console.log('No Match');\n}",
+                options: [
+                    "Strict Match",
+                    "Loose Match",
+                    "No Match",
+                    "Syntax Error"
+                ],
+                correctIndex: 1,
+                solutionCode: "// '10' === 10 is false (string vs number)\n// '10' == 10 is true (type coercion)\n// Output: 'Loose Match'",
+                explanation: "Step 1: `value` is the string `'10'`. `'10' === 10` is `false` because string !== number. Step 2: `'10' == 10` converts the string to a number and returns `true`, printing `'Loose Match'`."
+            },
+            {
+                id: 34,
+                page: 4,
+                topic: "Logical AND output",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "What will be logged when `hasKey = true` and `knowsCode = false`?",
+                codeSnippet: "let hasKey = true;\nlet knowsCode = false;\nif (hasKey && knowsCode) {\n  console.log('Vault Unlocked');\n} else {\n  console.log('Alarm Triggered');\n}",
+                options: [
+                    "Vault Unlocked",
+                    "Alarm Triggered",
+                    "true",
+                    "false"
+                ],
+                correctIndex: 1,
+                solutionCode: "// true && false evaluates to false\n// Output: 'Alarm Triggered'",
+                explanation: "Step 1: `&&` requires both operands to be `true`. Step 2: Because `knowsCode` is `false`, `true && false` is `false`, triggering the `else` block."
+            },
+            {
+                id: 35,
+                page: 4,
+                topic: "Logical OR output",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "Predict the console output:",
+                codeSnippet: "let role = 'editor';\nif (role === 'admin' || role === 'editor') {\n  console.log('Can Edit Post');\n} else {\n  console.log('Read Only');\n}",
+                options: [
+                    "Can Edit Post",
+                    "Read Only",
+                    "editor",
+                    "Nothing"
+                ],
+                correctIndex: 0,
+                solutionCode: "// false || true evaluates to true\n// Output: 'Can Edit Post'",
+                explanation: "Step 1: `role === 'admin'` is `false`. Step 2: `role === 'editor'` is `true`. With `||`, one `true` makes the entire condition `true`."
+            },
+            {
+                id: 36,
+                page: 4,
+                topic: "Nested if output",
+                difficulty: "Hard",
+                type: "mcq",
+                prompt: "Trace the nested conditions carefully. What is printed?",
+                codeSnippet: "let x = 8;\nif (x > 5) {\n  if (x < 10) {\n    console.log('Between 5 and 10');\n  } else {\n    console.log('10 or more');\n  }\n} else {\n  console.log('5 or less');\n}",
+                options: [
+                    "Between 5 and 10",
+                    "10 or more",
+                    "5 or less",
+                    "8"
+                ],
+                correctIndex: 0,
+                solutionCode: "// 8 > 5 is true -> enters outer if\n// 8 < 10 is true -> logs 'Between 5 and 10'",
+                explanation: "Step 1: Outer check `8 > 5` is `true`. Step 2: Inner check `8 < 10` is also `true`, so `'Between 5 and 10'` is logged."
+            },
+            {
+                id: 37,
+                page: 4,
+                topic: "Truthy and falsy condition",
+                difficulty: "Hard",
+                type: "mcq",
+                prompt: "In JavaScript, an empty string `''` is a falsy value. What will this code output?",
+                codeSnippet: "let username = '';\nif (username) {\n  console.log('Hello ' + username);\n} else {\n  console.log('Guest User');\n}",
+                options: [
+                    "Hello ",
+                    "Hello username",
+                    "Guest User",
+                    "Error"
+                ],
+                correctIndex: 2,
+                solutionCode: "// '' converts to false in an if statement\n// Output: 'Guest User'",
+                explanation: "Step 1: JavaScript treats `false`, `0`, `''` (empty string), `null`, `undefined`, and `NaN` as falsy. Step 2: Since `username` is `''`, the `if` condition is falsy and `'Guest User'` runs."
+            },
+            {
+                id: 38,
+                page: 4,
+                topic: "Number comparison",
+                difficulty: "Medium",
+                type: "mcq",
+                prompt: "What is the final value logged by this code?",
+                codeSnippet: "let a = 15, b = 22, c = 19;\nlet max = a;\nif (b > max) {\n  max = b;\n}\nif (c > max) {\n  max = c;\n}\nconsole.log(max);",
+                options: [
+                    "15",
+                    "22",
+                    "19",
+                    "56"
+                ],
+                correctIndex: 1,
+                solutionCode: "// max starts at 15\n// 22 > 15 is true -> max becomes 22\n// 19 > 22 is false -> max stays 22",
+                explanation: "Step 1: `max` starts at 15. Step 2: `22 > 15` updates `max` to 22. Step 3: `19 > 22` is `false`, so `max` remains 22."
+            },
+            {
+                id: 39,
+                page: 4,
+                topic: "Marks calculation",
+                difficulty: "Hard",
+                type: "mcq",
+                prompt: "What does `finalScore` equal at the end of this snippet?",
+                codeSnippet: "let score = 70;\nlet bonus = true;\nif (bonus) {\n  score = score + 10;\n}\nif (score >= 80) {\n  console.log('Honors: ' + score);\n} else {\n  console.log('Regular: ' + score);\n}",
+                options: [
+                    "Honors: 80",
+                    "Regular: 70",
+                    "Regular: 80",
+                    "Honors: 70"
+                ],
+                correctIndex: 0,
+                solutionCode: "// bonus is true -> score becomes 80\n// 80 >= 80 is true -> 'Honors: 80'",
+                explanation: "Step 1: Because `bonus` is `true`, `score` increases from 70 to 80. Step 2: Next, `80 >= 80` is `true`, so `'Honors: 80'` is printed."
+            },
+            {
+                id: 40,
+                page: 4,
+                topic: "Final Coding Challenge: FizzBuzz",
+                difficulty: "Hard",
+                type: "code",
+                prompt: "FINAL CHALLENGE: Complete `fizzBuzzCheck(n)`: return `'FizzBuzz'` if `n` is divisible by BOTH 3 and 5, `'Fizz'` if divisible by 3 only, `'Buzz'` if divisible by 5 only, otherwise return `n` itself.",
+                starterCode: "function fizzBuzzCheck(n) {\n  // Hint: Check divisibility by BOTH 3 and 5 first!\n  \n}",
+                testCases: [
+                    { args: [15], expected: "FizzBuzz" },
+                    { args: [30], expected: "FizzBuzz" },
+                    { args: [9], expected: "Fizz" },
+                    { args: [10], expected: "Buzz" },
+                    { args: [7], expected: 7 }
+                ],
+                solutionCode: "function fizzBuzzCheck(n) {\n  if (n % 3 === 0 && n % 5 === 0) {\n    return 'FizzBuzz';\n  } else if (n % 3 === 0) {\n    return 'Fizz';\n  } else if (n % 5 === 0) {\n    return 'Buzz';\n  } else {\n    return n;\n  }\n}",
+                explanation: "Step 1: Always check `(n % 3 === 0 && n % 5 === 0)` FIRST so multiples of 15 return `'FizzBuzz'` instead of stopping early at `'Fizz'`. Step 2: Check `% 3 === 0`, then `% 5 === 0`, and finally `return n`."
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * APPLICATION STATE & SESSION STORAGE PERSISTENCE
+         * ============================================================================
+         */
+        const STORAGE_KEY = "js_ifelse_worksheet_state_v1";
+
+        let appState = {
+            currentPage: 1,
+            reviewMode: false,
+            timerSeconds: 0,
+            timerRunning: false,
+            // answers[qId] = { submitted: bool, isCorrect: bool, userAnswer: number|string, showExplanation: bool }
+            answers: {}
+        };
+
+        let timerInterval = null;
+
+        /**
+         * Initialize application on DOM load
+         */
+        document.addEventListener("DOMContentLoaded", () => {
+            loadStateFromSession();
+            renderAll();
+            if (appState.timerRunning) {
+                startTimerInterval();
+            }
+        });
+
+        /**
+         * Save current progress to browser sessionStorage
+         */
+        function saveStateToSession() {
+            try {
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (err) {
+                console.warn("Session storage unavailable:", err);
+            }
+        }
+
+        /**
+         * Load saved progress from sessionStorage if available
+         */
+        function loadStateFromSession() {
+            try {
+                const raw = sessionStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (err) {
+                console.warn("Could not restore session state:", err);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * TIMER LOGIC (START / STOP)
+         * ============================================================================
+         */
+        function formatTime(totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        }
+
+        function updateTimerUI() {
+            const display = document.getElementById("timer-display");
+            const btn = document.getElementById("timer-toggle-btn");
+            if (display) display.textContent = formatTime(appState.timerSeconds);
+            if (btn) {
+                btn.textContent = appState.timerRunning ? "Stop" : "Start";
+                btn.className = appState.timerRunning
+                    ? "ml-1 px-2 py-0.5 text-xs font-bold rounded-md bg-rose-500 text-white hover:bg-rose-600 transition"
+                    : "ml-1 px-2 py-0.5 text-xs font-bold rounded-md bg-amber-500 text-white hover:bg-amber-600 transition";
+            }
+        }
+
+        function startTimerInterval() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                appState.timerSeconds += 1;
+                updateTimerUI();
+                saveStateToSession();
+            }, 1000);
+        }
+
+        function toggleTimer() {
+            appState.timerRunning = !appState.timerRunning;
+            if (appState.timerRunning) {
+                startTimerInterval();
+                showToast("Timer started! Stay focused.", "⏱️");
+            } else {
+                clearInterval(timerInterval);
+                showToast("Timer paused.", "⏸️");
+            }
+            updateTimerUI();
+            saveStateToSession();
+        }
+
+        /**
+         * ============================================================================
+         * SCORING & METRICS CALCULATIONS
+         * ============================================================================
+         */
+        function calculateMetrics() {
+            let score = 0;
+            let completed = 0;
+            let wrong = 0;
+
+            QUESTIONS.forEach((q) => {
+                const record = appState.answers[q.id];
+                if (record && record.submitted) {
+                    completed += 1;
+                    if (record.isCorrect) {
+                        score += 1;
+                    } else {
+                        wrong += 1;
+                    }
+                }
+            });
+
+            const total = QUESTIONS.length; // 40
+            const percentage = Math.round((score / total) * 100);
+            return { score, completed, wrong, unanswered: total - completed, percentage, total };
+        }
+
+        function getPageScore(pageNum) {
+            const pageQuestions = QUESTIONS.filter((q) => q.page === pageNum);
+            let pageScore = 0;
+            let pageCompleted = 0;
+            pageQuestions.forEach((q) => {
+                const record = appState.answers[q.id];
+                if (record && record.submitted) {
+                    pageCompleted += 1;
+                    if (record.isCorrect) pageScore += 1;
+                }
+            });
+            return { pageScore, pageCompleted, total: pageQuestions.length };
+        }
+
+        function getPerformanceGrade(percentage) {
+            if (percentage >= 90) {
+                return {
+                    label: "Excellent",
+                    colorClass: "text-emerald-700",
+                    bgClass: "from-emerald-50 to-teal-50 border-emerald-200",
+                    feedback: "Outstanding mastery! You have a rock-solid understanding of JavaScript if-else statements, comparison operators, logical operators, and real-world conditional coding. You are ready to move on to loops and arrays!"
+                };
+            } else if (percentage >= 75) {
+                return {
+                    label: "Very Good",
+                    colorClass: "text-blue-700",
+                    bgClass: "from-blue-50 to-indigo-50 border-blue-200",
+                    feedback: "Great work! You understand conditional logic very well. Review the few questions you missed—especially strict equality (===) and nested conditions—to reach 100%."
+                };
+            } else if (percentage >= 60) {
+                return {
+                    label: "Good",
+                    colorClass: "text-purple-700",
+                    bgClass: "from-purple-50 to-fuchsia-50 border-purple-200",
+                    feedback: "Good effort! You've grasped the fundamentals of if-else branching. Spend a little more time practicing logical operators (&&, ||) and writing practical coding functions on Page 3."
+                };
+            } else if (percentage >= 40) {
+                return {
+                    label: "Needs Practice",
+                    colorClass: "text-amber-700",
+                    bgClass: "from-amber-50 to-orange-50 border-amber-200",
+                    feedback: "You're making progress, but some conditional concepts need reinforcement. Use the 'Show Answer' button to read the step-by-step explanations and try the worksheet again."
+                };
+            } else {
+                return {
+                    label: "Keep Practicing",
+                    colorClass: "text-rose-700",
+                    bgClass: "from-rose-50 to-pink-50 border-rose-200",
+                    feedback: "Don't give up—every JavaScript developer starts here! Walk through Page 1 slowly, read each step-by-step explanation carefully, and reset the worksheet once you feel confident."
+                };
+            }
+        }
+
+        /**
+         * ============================================================================
+         * RENDERING ENGINE
+         * ============================================================================
+         */
+        function renderAll() {
+            updateHeaderDashboard();
+            updateNavigationTabs();
+            updatePageBanner();
+            renderQuestionTracker();
+            renderCurrentPageQuestions();
+            updateBottomPagination();
+            updateTimerUI();
+        }
+
+        function updateHeaderDashboard() {
+            const { score, completed, percentage, total } = calculateMetrics();
+            document.getElementById("header-score").textContent = `${score} / ${total}`;
+            document.getElementById("header-completed").textContent = `${completed} / ${total}`;
+            document.getElementById("header-percentage").textContent = `${percentage}%`;
+            document.getElementById("overall-progress-bar").style.width = `${(completed / total) * 100}%`;
+        }
+
+        function updateNavigationTabs() {
+            for (let p = 1; p <= 4; p++) {
+                const tab = document.getElementById(`nav-page-${p}`);
+                const badge = document.getElementById(`tab-badge-${p}`);
+                const { pageScore, pageCompleted } = getPageScore(p);
+
+                badge.textContent = `${pageScore}/10`;
+
+                if (p === appState.currentPage) {
+                    tab.className = "page-tab text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between bg-white border-blue-600 shadow-md ring-2 ring-blue-100";
+                    badge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-blue-600 text-white";
+                } else {
+                    tab.className = "page-tab text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between bg-white border-slate-200 hover:border-blue-300";
+                    badge.className = pageCompleted === 10
+                        ? "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700"
+                        : "px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600";
+                }
+            }
+        }
+
+        function updatePageBanner() {
+            const meta = PAGE_METADATA[appState.currentPage];
+            const banner = document.getElementById("page-banner");
+            banner.className = `rounded-2xl p-6 mb-6 text-white bg-gradient-to-r ${meta.gradient} shadow-md`;
+
+            document.getElementById("page-subtitle").textContent = meta.subtitle;
+            document.getElementById("page-title").textContent = meta.title;
+            document.getElementById("page-description").textContent = meta.description;
+
+            const { pageScore } = getPageScore(appState.currentPage);
+            document.getElementById("page-score-display").textContent = `${pageScore} / 10`;
+
+            const reviewBanner = document.getElementById("review-mode-banner");
+            if (appState.reviewMode) {
+                reviewBanner.classList.remove("hidden");
+            } else {
+                reviewBanner.classList.add("hidden");
+            }
+        }
+
+        function renderQuestionTracker() {
+            const grid = document.getElementById("question-tracker-grid");
+            document.getElementById("tracker-page-label").textContent = `Page ${appState.currentPage}`;
+            grid.innerHTML = "";
+
+            const pageQuestions = QUESTIONS.filter((q) => q.page === appState.currentPage);
+
+            pageQuestions.forEach((q) => {
+                const record = appState.answers[q.id];
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = q.id;
+                btn.title = `Jump to Question ${q.id}`;
+
+                let styleClasses = "bg-slate-100 text-slate-700 hover:bg-blue-100 hover:text-blue-700 border border-slate-200";
+                if (record && record.submitted) {
+                    if (record.isCorrect) {
+                        styleClasses = "bg-emerald-500 text-white border border-emerald-600 shadow-sm";
+                    } else {
+                        styleClasses = "bg-rose-500 text-white border border-rose-600 shadow-sm";
+                    }
+                }
+
+                btn.className = `h-9 rounded-xl font-bold text-xs transition flex items-center justify-center ${styleClasses}`;
+                btn.onclick = () => {
+                    const el = document.getElementById(`question-card-${q.id}`);
+                    if (el) {
+                        el.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function getDifficultyBadgeHTML(difficulty) {
+            if (difficulty === "Easy") {
+                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">Easy</span>`;
+            } else if (difficulty === "Medium") {
+                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">Medium</span>`;
+            } else {
+                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-700 border border-purple-200">Hard</span>`;
+            }
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderCurrentPageQuestions() {
+            const container = document.getElementById("questions-container");
+            container.innerHTML = "";
+
+            const pageQuestions = QUESTIONS.filter((q) => q.page === appState.currentPage);
+
+            pageQuestions.forEach((q) => {
+                const record = appState.answers[q.id] || {
+                    submitted: false,
+                    isCorrect: false,
+                    userAnswer: q.type === "code" ? q.starterCode : null,
+                    showExplanation: false,
+                    codeFeedback: ""
+                };
+
+                const isExplanationVisible = record.showExplanation || appState.reviewMode;
+
+                const card = document.createElement("article");
+                card.id = `question-card-${q.id}`;
+                let cardStatusClass = "";
+                if (record.submitted) {
+                    cardStatusClass = record.isCorrect ? "answered-correct" : "answered-wrong";
+                }
+                card.className = `question-card rounded-2xl p-5 sm:p-7 ${cardStatusClass}`;
+
+                // Header Metadata Row
+                let statusPill = `<span class="text-xs font-semibold text-slate-400">1 Mark</span>`;
+                if (record.submitted) {
+                    statusPill = record.isCorrect
+                        ? `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-700">✓ Correct (+1)</span>`
+                        : `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-100 text-rose-700">✕ Incorrect (0)</span>`;
+                }
+
+                let snippetHTML = "";
+                if (q.codeSnippet) {
+                    snippetHTML = `<pre class="code-snippet my-4"><code>${escapeHTML(q.codeSnippet)}</code></pre>`;
+                }
+
+                // Interaction Area (MCQ vs Practical Coding)
+                let interactionHTML = "";
+
+                if (q.type === "mcq") {
+                    const optionLetters = ["A", "B", "C", "D"];
+                    interactionHTML = `<div class="space-y-2.5 mt-4" id="options-list-${q.id}">`;
+
+                    q.options.forEach((optText, idx) => {
+                        let optClass = "option-btn bg-white text-slate-700";
+                        if (record.submitted) {
+                            if (idx === q.correctIndex) {
+                                optClass = "option-btn correct-choice font-semibold";
+                            } else if (idx === record.userAnswer && !record.isCorrect) {
+                                optClass = "option-btn wrong-choice";
+                            } else {
+                                optClass = "option-btn bg-slate-50 text-slate-400 opacity-75";
+                            }
+                        } else if (record.userAnswer === idx) {
+                            optClass = "option-btn selected font-semibold text-blue-900";
+                        }
+
+                        interactionHTML += `
+                            <button type="button"
+                                ${record.submitted ? "disabled" : ""}
+                                onclick="selectMCQOption(${q.id}, ${idx})"
+                                class="w-full text-left p-3.5 rounded-xl flex items-center gap-3 ${optClass}">
+                                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                                    record.submitted && idx === q.correctIndex
+                                        ? "bg-emerald-600 text-white"
+                                        : record.userAnswer === idx
+                                        ? "bg-blue-600 text-white"
+                                        : "bg-slate-100 text-slate-600"
+                                }">
+                                    ${optionLetters[idx]}
+                                </span>
+                                <span class="text-sm sm:text-base">${escapeHTML(optText)}</span>
+                            </button>
+                        `;
+                    });
+                    interactionHTML += `</div>`;
+                } else if (q.type === "code") {
+                    const currentCode = record.userAnswer !== null && record.userAnswer !== undefined
+                        ? record.userAnswer
+                        : q.starterCode;
+
+                    interactionHTML = `
+                        <div class="mt-4">
+                            <div class="flex items-center justify-between bg-slate-800 text-slate-300 px-4 py-2 rounded-t-xl text-xs font-mono border-b border-slate-700">
+                                <span>solution.js</span>
+                                <button type="button" ${record.submitted ? "disabled" : ""} onclick="resetCodeEditor(${q.id})" class="text-amber-400 hover:text-amber-300 disabled:opacity-40">
+                                    Reset Code
+                                </button>
+                            </div>
+                            <textarea
+                                id="code-input-${q.id}"
+                                rows="6"
+                                ${record.submitted ? "readonly" : ""}
+                                oninput="updateCodeDraft(${q.id}, this.value)"
+                                class="code-editor w-full p-4 rounded-b-xl text-sm"
+                                spellcheck="false"
+                            >${escapeHTML(currentCode)}</textarea>
+                            ${
+                                record.codeFeedback
+                                    ? `<div class="mt-2.5 p-3 rounded-xl text-xs font-mono ${
+                                          record.isCorrect
+                                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                                              : "bg-rose-50 text-rose-800 border border-rose-200"
+                                      }">${escapeHTML(record.codeFeedback)}</div>`
+                                    : ""
+                            }
+                        </div>
+                    `;
+                }
+
+                // Explanation Box (Shown only after clicking "Show Answer" or in Review Mode)
+                const correctAnswerDisplay = q.type === "mcq"
+                    ? `${["A", "B", "C", "D"][q.correctIndex]}. ${q.options[q.correctIndex]}`
+                    : "See verified JavaScript function below";
+
+                const explanationHTML = `
+                    <div id="explanation-box-${q.id}" class="${isExplanationVisible ? "block" : "hidden"} mt-5 p-5 rounded-2xl bg-gradient-to-br from-blue-50/90 to-purple-50/90 border border-blue-200">
+                        <div class="flex items-center gap-2 text-blue-900 font-extrabold text-sm mb-2">
+                            <span class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs">💡</span>
+                            <span>Correct Answer & Step-by-Step Explanation</span>
+                        </div>
+                        <p class="text-sm font-bold text-emerald-700 mb-2">
+                            Correct Answer: ${escapeHTML(correctAnswerDisplay)}
+                        </p>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                            ${escapeHTML(q.explanation)}
+                        </p>
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Reference JavaScript Code:</div>
+                        <pre class="code-snippet text-xs"><code>${escapeHTML(q.solutionCode)}</code></pre>
+                    </div>
+                `;
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-xl bg-blue-600 text-white font-extrabold text-xs">
+                                Question ${q.id}
+                            </span>
+                            ${getDifficultyBadgeHTML(q.difficulty)}
+                            <span class="text-xs font-semibold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-md border border-purple-100">
+                                ${escapeHTML(q.topic)}
+                            </span>
+                        </div>
+                        <div>${statusPill}</div>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800 leading-snug">
+                        ${escapeHTML(q.prompt)}
+                    </h3>
+
+                    ${snippetHTML}
+                    ${interactionHTML}
+
+                    <!-- Action Buttons -->
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 no-print">
+                        <div class="flex items-center gap-2.5">
+                            <button type="button"
+                                ${record.submitted ? "disabled" : ""}
+                                onclick="submitAnswer(${q.id})"
+                                class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-45 disabled:cursor-not-allowed shadow-sm transition">
+                                ${record.submitted ? "Answer Submitted" : "Submit Answer"}
+                            </button>
+
+                            <button type="button"
+                                onclick="toggleShowAnswer(${q.id})"
+                                class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition">
+                                ${isExplanationVisible ? "Hide Answer" : "Show Answer"}
+                            </button>
+                        </div>
+
+                        ${
+                            record.submitted
+                                ? `<span class="text-xs font-medium text-slate-400">Locked for scoring</span>`
+                                : `<span class="text-xs font-medium text-slate-400">Select or write answer, then submit</span>`
+                        }
+                    </div>
+
+                    ${explanationHTML}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function updateBottomPagination() {
+            const prevBtn = document.getElementById("prev-page-btn");
+            const nextBtn = document.getElementById("next-page-btn");
+            const indicator = document.getElementById("bottom-page-indicator");
+
+            prevBtn.disabled = appState.currentPage === 1;
+            indicator.textContent = `Page ${appState.currentPage} of 4`;
+
+            if (appState.currentPage === 4) {
+                nextBtn.innerHTML = `
+                    <span>Finish & View Results</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                `;
+                nextBtn.className = "px-5 py-2.5 rounded-xl font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition flex items-center gap-2";
+            } else {
+                nextBtn.innerHTML = `
+                    <span>Next Page</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                `;
+                nextBtn.className = "px-5 py-2.5 rounded-xl font-bold text-sm bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition flex items-center gap-2";
+            }
+        }
+
+        /**
+         * ============================================================================
+         * USER INTERACTIONS: ANSWERING, CODE EVALUATION & SHOW ANSWER
+         * ============================================================================
+         */
+        function selectMCQOption(questionId, optionIndex) {
+            const existing = appState.answers[questionId];
+            if (existing && existing.submitted) return; // Prevent re-scoring
+
+            appState.answers[questionId] = {
+                submitted: false,
+                isCorrect: false,
+                userAnswer: optionIndex,
+                showExplanation: existing ? existing.showExplanation : false
+            };
+
+            saveStateToSession();
+            renderCurrentPageQuestions();
+        }
+
+        function updateCodeDraft(questionId, codeValue) {
+            const existing = appState.answers[questionId];
+            if (existing && existing.submitted) return;
+
+            appState.answers[questionId] = {
+                submitted: false,
+                isCorrect: false,
+                userAnswer: codeValue,
+                showExplanation: existing ? existing.showExplanation : false,
+                codeFeedback: ""
+            };
+            saveStateToSession();
+        }
+
+        function resetCodeEditor(questionId) {
+            const q = QUESTIONS.find((item) => item.id === questionId);
+            if (!q) return;
+            const existing = appState.answers[questionId];
+            if (existing && existing.submitted) return;
+
+            appState.answers[questionId] = {
+                submitted: false,
+                isCorrect: false,
+                userAnswer: q.starterCode,
+                showExplanation: existing ? existing.showExplanation : false,
+                codeFeedback: ""
+            };
+            saveStateToSession();
+            renderCurrentPageQuestions();
+        }
+
+        /**
+         * Safely evaluates student-written JavaScript functions against test cases
+         */
+        function evaluateStudentCode(question, studentCode) {
+            try {
+                // Ensure the student actually used conditional logic
+                if (!/\bif\b/.test(studentCode)) {
+                    return {
+                        passed: false,
+                        message: "Hint: Your solution must use an 'if' statement to check the condition."
+                    };
+                }
+
+                // Extract function name from starterCode (e.g., checkPassFail)
+                const fnMatch = question.starterCode.match(/function\s+([a-zA-Z0-9_]+)/);
+                const fnName = fnMatch ? fnMatch[1] : null;
+                if (!fnName) {
+                    return { passed: false, message: "Internal test configuration error." };
+                }
+
+                // Compile the student's function safely inside a closed Function scope
+                const runner = new Function(`
+                    "use strict";
+                    ${studentCode}
+                    if (typeof ${fnName} !== "function") {
+                        throw new Error("Function '${fnName}' was renamed or deleted.");
+                    }
+                    return ${fnName};
+                `);
+
+                const userFn = runner();
+
+                // Run every test case
+                for (let i = 0; i < question.testCases.length; i++) {
+                    const tc = question.testCases[i];
+                    const actual = userFn(...tc.args);
+
+                    // Normalize string comparisons gracefully while preserving strict value check
+                    const isMatch =
+                        typeof tc.expected === "string" && typeof actual === "string"
+                            ? actual.trim().toLowerCase() === tc.expected.trim().toLowerCase()
+                            : actual === tc.expected;
+
+                    if (!isMatch) {
+                        return {
+                            passed: false,
+                            message: `Test Failed on ${fnName}(${tc.args.map(a => JSON.stringify(a)).join(", ")}): Expected ${JSON.stringify(tc.expected)}, but got ${JSON.stringify(actual)}.`
+                        };
+                    }
+                }
+
+                return {
+                    passed: true,
+                    message: `All ${question.testCases.length} test cases passed! Great job.`
+                };
+            } catch (err) {
+                return {
+                    passed: false,
+                    message: `Code Error: ${err.message}`
+                };
+            }
+        }
+
+        /**
+         * Submits and locks a single question (prevents scoring multiple times)
+         */
+        function submitAnswer(questionId) {
+            const q = QUESTIONS.find((item) => item.id === questionId);
+            if (!q) return;
+
+            const existing = appState.answers[questionId];
+            if (existing && existing.submitted) {
+                showToast("You have already scored this question.", "🔒");
+                return;
+            }
+
+            // Auto-start timer on first interaction if not running
+            if (!appState.timerRunning && appState.timerSeconds === 0) {
+                appState.timerRunning = true;
+                startTimerInterval();
+                updateTimerUI();
+            }
+
+            if (q.type === "mcq") {
+                if (!existing || existing.userAnswer === null || existing.userAnswer === undefined) {
+                    showToast("Please select one of the 4 options first!", "⚠️");
+                    return;
+                }
+
+                const isCorrect = existing.userAnswer === q.correctIndex;
+                appState.answers[questionId] = {
+                    submitted: true,
+                    isCorrect,
+                    userAnswer: existing.userAnswer,
+                    showExplanation: existing.showExplanation || false
+                };
+
+                if (isCorrect) {
+                    showToast(`Question ${q.id}: Correct! +1 Mark`, "✅");
+                } else {
+                    showToast(`Question ${q.id}: Incorrect. Click 'Show Answer' to see why.`, "❌");
+                }
+            } else if (q.type === "code") {
+                const textarea = document.getElementById(`code-input-${q.id}`);
+                const code = textarea ? textarea.value : (existing ? existing.userAnswer : q.starterCode);
+
+                if (!code || code.trim() === q.starterCode.trim()) {
+                    showToast("Write your if-else logic inside the function before submitting!", "⚠️");
+                    return;
+                }
+
+                const evalResult = evaluateStudentCode(q, code);
+                appState.answers[questionId] = {
+                    submitted: true,
+                    isCorrect: evalResult.passed,
+                    userAnswer: code,
+                    showExplanation: existing ? existing.showExplanation : false,
+                    codeFeedback: evalResult.message
+                };
+
+                if (evalResult.passed) {
+                    showToast(`Question ${q.id}: All tests passed! +1 Mark`, "🎉");
+                } else {
+                    showToast(`Question ${q.id}: Test case failed. Check feedback below.`, "❌");
+                }
+            }
+
+            saveStateToSession();
+            renderAll();
+
+            // Automatically open Final Results if all 40 questions are completed
+            const { completed } = calculateMetrics();
+            if (completed === QUESTIONS.length) {
+                setTimeout(() => {
+                    showFinalResults(true);
+                }, 800);
+            }
+        }
+
+        /**
+         * Toggles the explanation drawer ONLY when clicked by the student
+         */
+        function toggleShowAnswer(questionId) {
+            const q = QUESTIONS.find((item) => item.id === questionId);
+            if (!q) return;
+
+            const existing = appState.answers[questionId] || {
+                submitted: false,
+                isCorrect: false,
+                userAnswer: q.type === "code" ? q.starterCode : null,
+                showExplanation: false
+            };
+
+            existing.showExplanation = !existing.showExplanation;
+            appState.answers[questionId] = existing;
+
+            saveStateToSession();
+            renderCurrentPageQuestions();
+        }
+
+        /**
+         * ============================================================================
+         * PAGE NAVIGATION & FINAL RESULTS VIEW
+         * ============================================================================
+         */
+        function switchPage(pageNumber) {
+            if (pageNumber < 1 || pageNumber > 4) return;
+            appState.currentPage = pageNumber;
+            saveStateToSession();
+
+            // Ensure worksheet view is visible and results view is hidden
+            document.getElementById("final-results-section").classList.add("hidden");
+            document.querySelector("main > div.grid").classList.remove("hidden");
+            document.querySelector("main > nav").classList.remove("hidden");
+
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function changePage(delta) {
+            if (appState.currentPage === 4 && delta === 1) {
+                showFinalResults(false);
+                return;
+            }
+            switchPage(appState.currentPage + delta);
+        }
+
+        function showFinalResults(autoCompleted) {
+            if (appState.timerRunning) {
+                appState.timerRunning = false;
+                clearInterval(timerInterval);
+                updateTimerUI();
+            }
+
+            const { score, wrong, unanswered, percentage, total } = calculateMetrics();
+            const gradeInfo = getPerformanceGrade(percentage);
+
+            document.getElementById("final-score-text").textContent = `${score} / ${total}`;
+            document.getElementById("final-percentage-text").textContent = `${percentage}%`;
+            document.getElementById("final-time-text").textContent = `Time: ${formatTime(appState.timerSeconds)}`;
+
+            const gradeBadge = document.getElementById("final-grade-badge");
+            gradeBadge.textContent = gradeInfo.label;
+            gradeBadge.className = `text-2xl sm:text-3xl font-extrabold mt-2 ${gradeInfo.colorClass}`;
+
+            document.getElementById("final-correct-count").textContent = score;
+            document.getElementById("final-wrong-count").textContent = wrong;
+            document.getElementById("final-unanswered-count").textContent = unanswered;
+            document.getElementById("final-feedback-text").textContent = gradeInfo.feedback;
+
+            document.getElementById("results-subtitle").textContent = autoCompleted
+                ? "Congratulations on completing all 40 questions! Here is your official report."
+                : "Here is your live performance summary across all 4 worksheet pages.";
+
+            // Render Page-by-Page Breakdown
+            const breakdownList = document.getElementById("page-breakdown-list");
+            breakdownList.innerHTML = "";
+            for (let p = 1; p <= 4; p++) {
+                const { pageScore, pageCompleted } = getPageScore(p);
+                const meta = PAGE_METADATA[p];
+                const item = document.createElement("div");
+                item.className = "p-4 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between";
+                item.innerHTML = `
+                    <div>
+                        <div class="text-xs font-bold text-slate-500">Page ${p} (${pageCompleted}/10 Answered)</div>
+                        <div class="font-bold text-slate-800 text-sm">${meta.title.replace(`Page ${p}: `, "")}</div>
+                    </div>
+                    <div class="text-lg font-extrabold text-blue-600">${pageScore} / 10</div>
+                `;
+                breakdownList.appendChild(item);
+            }
+
+            // Switch visibility
+            document.querySelector("main > nav").classList.add("hidden");
+            document.querySelector("main > div.grid").classList.add("hidden");
+            document.getElementById("final-results-section").classList.remove("hidden");
+
+            saveStateToSession();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function startReviewMode() {
+            appState.reviewMode = true;
+            appState.currentPage = 1;
+            saveStateToSession();
+
+            document.getElementById("final-results-section").classList.add("hidden");
+            document.querySelector("main > nav").classList.remove("hidden");
+            document.querySelector("main > div.grid").classList.remove("hidden");
+
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast("Review Mode: All 40 solutions unlocked.", "📖");
+        }
+
+        function returnToWorksheet() {
+            document.getElementById("final-results-section").classList.add("hidden");
+            document.querySelector("main > nav").classList.remove("hidden");
+            document.querySelector("main > div.grid").classList.remove("hidden");
+            renderAll();
+        }
+
+        /**
+         * ============================================================================
+         * RESET CONFIRMATION MODAL & TOAST HELPERS
+         * ============================================================================
+         */
+        function openResetModal() {
+            const modal = document.getElementById("reset-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById("reset-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function confirmResetWorksheet() {
+            clearInterval(timerInterval);
+            appState = {
+                currentPage: 1,
+                reviewMode: false,
+                timerSeconds: 0,
+                timerRunning: false,
+                answers: {}
+            };
+            sessionStorage.removeItem(STORAGE_KEY);
+            closeResetModal();
+            returnToWorksheet();
+            showToast("Worksheet reset! Ready for a fresh start.", "🔄");
+        }
+
+        let toastTimeout = null;
+        function showToast(message, icon = "ℹ️") {
+            const toast = document.getElementById("toast-notification");
+            document.getElementById("toast-message").textContent = message;
+            document.getElementById("toast-icon").textContent = icon;
+
+            toast.classList.remove("hidden");
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-y-4", "opacity-0");
+            });
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-4", "opacity-0");
+                setTimeout(() => toast.classList.add("hidden"), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
